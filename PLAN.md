@@ -167,8 +167,7 @@ Keuzes in deze fase:
 - ✅ **Stap 2 — Windows-script** `installeer-windows.cmd`: profiel "Karaoke",
   instellingen, de extensie, uBlock Origin, snelkoppeling; plus
   `verwijder-windows.cmd` om alles weer weg te halen. Getest door Claude op
-  een proefplek en door Sean op zijn laptop (21 december 2026), ook met de
-  gewone Firefox tegelijk open.
+  een proefplek en door Sean op zijn laptop (21 december 2026).
   - Het profiel staat in `%APPDATA%\Mozilla\Firefox\Profiles\seans-karaoke-show`
     en wordt gestart met `firefox.exe -profile "<map>"`. Het staat niet in de
     profielenlijst van Firefox (`about:profiles`).
@@ -177,8 +176,19 @@ Keuzes in deze fase:
     aanzet (getest met Firefox 162).
   - Bij opnieuw installeren wordt een nieuwere extensie erin gezet en een
     oudere niet, zodat een automatische update niet wordt teruggedraaid.
-- ⬜ **Stap 3 — Scripts voor macOS en Linux** (testen op een computer die Sean
-  regelt)
+- 🔨 **Stap 3 — Scripts voor macOS en Linux**: `installeer-macos.command`,
+  `installeer-linux.sh` en de bijbehorende verwijderscripts. Het eigenlijke
+  werk doen `unix/installeer.sh` en `unix/verwijder.sh`, met gedeelde stukjes
+  in `unix/gedeeld.sh`. Door Claude nagebootst in Git Bash op Windows; de echte
+  test op een Mac of Linux-computer moet nog.
+  - macOS: een kleine app in `~/Applications` die
+    `open -n -a Firefox --args -profile <map>` start; het profiel staat in
+    `~/Library/Application Support/Firefox/Profiles/seans-karaoke-show`.
+  - Linux: een `.desktop`-bestand in het menu en op het bureaublad. Het profiel
+    staat in de map die bij de soort Firefox hoort: gewoon
+    (`~/.mozilla/firefox`), Snap (`~/snap/firefox/common/.mozilla/firefox`) of
+    Flatpak (`~/.var/app/org.mozilla.firefox/.mozilla/firefox`).
+  - De scripts werken met de oude bash 3.2 van macOS.
 - ⬜ **Stap 4 — Automatische updates**: versie 1.0.1 met een updateadres op
   GitHub; Sean ondertekent
 - ⬜ **Stap 5 — GitHub-release** met één zip: de scripts en de extensie

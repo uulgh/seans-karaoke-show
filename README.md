@@ -55,6 +55,46 @@ Het script gebruikt PowerShell met `-ExecutionPolicy Bypass`. Dat is een
 uitzondering voor alleen dit ene script; de instelling van je computer
 verandert er niet door.
 
+## Installeren op een Mac
+
+Het script doet hetzelfde als op Windows. De snelkoppeling is een kleine app
+**Sean's Karaoke Show**, in de map Apps in je thuismap en op het bureaublad.
+Sleep hem naar het Dock, dan heb je hem altijd bij de hand.
+
+1. Zorg dat Firefox in de map Apps staat (versie 142 of nieuwer).
+2. Dubbelklik in de map `installatie` op **installeer-macos.command**.
+3. Zegt de Mac dat het bestand niet kan worden geopend omdat het van een
+   onbekende ontwikkelaar komt? Dat komt doordat het script niet bij Apple is
+   ondertekend. Open dan **Systeeminstellingen → Privacy en beveiliging**,
+   scrol naar beneden en klik bij de melding over installeer-macos.command op
+   **Open toch**. Dubbelklik daarna opnieuw.
+4. Er opent een Terminal-venster dat laat zien wat er gebeurt. Aan het eind
+   staat **Klaar!**
+
+Lukt het dubbelklikken niet, open dan zelf **Terminal**, typ `bash ` (met een
+spatie erachter), sleep het bestand installeer-macos.command in het venster en
+druk op Enter.
+
+Weghalen doe je op dezelfde manier met **verwijder-macos.command**.
+
+## Installeren op Linux
+
+Het script werkt met Firefox als gewoon pakket, als Snap (zoals op Ubuntu) en
+als Flatpak. De snelkoppeling komt in het menu met programma's en op het
+bureaublad.
+
+1. Open een terminal in de map `installatie`.
+2. Typ:
+
+   ```bash
+   bash installeer-linux.sh
+   ```
+
+3. Vraagt het bureaublad of je de snelkoppeling vertrouwt? Klik er met de
+   rechtermuisknop op en kies **Starten toestaan**.
+
+Weghalen doe je met `bash verwijder-linux.sh`.
+
 ## Zo werkt een avond
 
 1. **Spelerscherm openen.** Klik rechtsboven in de zijbalk op "Spelerscherm

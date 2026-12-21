@@ -99,6 +99,9 @@ if (uitkomst.status !== 0) {
       "Veelvoorkomende oorzaken:\n" +
       `  - Versie ${manifest.version} is al eens ingestuurd. Elke inzending heeft een nieuw versienummer nodig.\n` +
       "  - Een sleutel in .env klopt niet (let op spaties en ontbrekende tekens).\n" +
+      '  - "Please read and accept our Firefox Add-on Distribution Agreement": Mozilla heeft zijn\n' +
+      "    voorwaarden veranderd. Log in op addons.mozilla.org, open de pagina met API-sleutels\n" +
+      "    en ga daar akkoord met de nieuwe voorwaarden.\n" +
       '  - "JWT iat ... is invalid": de klok van deze computer loopt niet gelijk. Zet hem gelijk\n' +
       "    (Windows: Instellingen > Tijd en taal > Datum en tijd > Nu synchroniseren).\n" +
       "  - Mozilla is nog bezig. Kijk dan later op addons.mozilla.org bij je extensies;\n" +

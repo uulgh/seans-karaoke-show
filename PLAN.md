@@ -176,11 +176,12 @@ Keuzes in deze fase:
     aanzet (getest met Firefox 162).
   - Bij opnieuw installeren wordt een nieuwere extensie erin gezet en een
     oudere niet, zodat een automatische update niet wordt teruggedraaid.
-- 🔨 **Stap 3 — Scripts voor macOS en Linux**: `installeer-macos.command`,
+- 🔨 **Stap 3 — Scripts voor macOS en Linux** (Linux ✅, Mac nog testen): `installeer-macos.command`,
   `installeer-linux.sh` en de bijbehorende verwijderscripts. Het eigenlijke
   werk doen `unix/installeer.sh` en `unix/verwijder.sh`, met gedeelde stukjes
-  in `unix/gedeeld.sh`. Door Claude nagebootst in Git Bash op Windows; de echte
-  test op een Mac of Linux-computer moet nog.
+  in `unix/gedeeld.sh`. Door Claude nagebootst in Git Bash op Windows.
+  **Linux:** getest door Sean op Linux Mint 22.2 met de download van release
+  v1.0.1 (21 december 2026). **Mac:** nog niet getest.
   - macOS: een kleine app in `~/Applications` die
     `open -n -a Firefox --args -profile <map>` start; het profiel staat in
     `~/Library/Application Support/Firefox/Profiles/seans-karaoke-show`.
@@ -197,6 +198,18 @@ Keuzes in deze fase:
 - ✅ **Stap 5 — GitHub-release** v1.0.1 met de zip en het `.xpi`-bestand
   (gepubliceerd 21 december 2026); daarna `updates.json` op GitHub. Een echte automatische update is pas te zien bij
   de eerstvolgende versie (1.0.2).
+
+Verbeteringen voor versie 1.0.2 (gevonden bij het testen op Linux):
+
+- ⬜ De installatiezip een eigen naam geven (`seans-karaoke-show-<versie>-installatie.zip`).
+  Nu heet hij hetzelfde als de broncode-zip die GitHub zelf maakt, en dan pak
+  je makkelijk de verkeerde.
+- ⬜ Start je het script vanuit de broncode (de map `installatie`), dan zegt het
+  welk bestand je onder Assets moet downloaden.
+- ⬜ Het Linux-script wacht aan het eind op Enter, zodat het venster niet
+  dichtgaat voordat je een foutmelding kunt lezen.
+- ⬜ Met versie 1.0.2 testen of Firefox de automatische update van 1.0.1 naar
+  1.0.2 zelf doet.
 
 Afgesproken keuzes (Sean, 21 december 2026):
 

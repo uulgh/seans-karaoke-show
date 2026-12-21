@@ -208,8 +208,8 @@ Verbeteringen voor versie 1.0.2 (gevonden bij het testen op Linux):
   welk bestand je onder Assets moet downloaden.
 - ✅ Het Linux-script wacht aan het eind op Enter, zodat het venster niet
   dichtgaat voordat je een foutmelding kunt lezen.
-- ⬜ Met versie 1.0.2 testen of Firefox de automatische update van 1.0.1 naar
-  1.0.2 zelf doet.
+- ✅ Release v1.0.2 gepubliceerd (21 december 2026).
+- ⬜ Testen of Firefox de automatische update van 1.0.1 naar 1.0.2 zelf doet.
 
 Afgesproken keuzes (Sean, 21 december 2026):
 

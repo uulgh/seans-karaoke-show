@@ -6,6 +6,11 @@
           "version": "1.0.1",
           "update_link": "https://github.com/uulgh/seans-karaoke-show/releases/download/v1.0.1/seans-karaoke-show-1.0.1.xpi",
           "update_hash": "sha256:0b81a8682031ceb2a8b9fe5b39d21c62b9619470a7830d62e75aabdf47ad5f24"
+        },
+        {
+          "version": "1.0.2",
+          "update_link": "https://github.com/uulgh/seans-karaoke-show/releases/download/v1.0.2/seans-karaoke-show-1.0.2.xpi",
+          "update_hash": "sha256:b76d711a652f8a913cbd9b90523e7da37143b3ece4bba5b90005eb6cbea2004f"
         }
       ]
     }

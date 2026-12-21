@@ -77,7 +77,9 @@ extensie/                 ← alles wat Firefox laadt (geen bouwstap)
                               kijken als YouTube iets heeft veranderd)
     youtube-pagina.js/.css ←  de knop "+ Wachtrij" en de opmaak in YouTube-pagina's
 tests/                    ← automatische tests (komen niet in de extensie)
-hulpmiddelen/             ← scripts voor Sean (ondertekenen); komen niet in de extensie
+hulpmiddelen/             ← scripts voor Sean (ondertekenen, iconen maken); komen niet in de extensie
+installatie/              ← de installatiescripts en hun iconen (komen in de GitHub-release)
+  iconen/                 ←   gemaakt met `npm run iconen` uit dezelfde vormen als extensie/iconen/icoon.svg
 .env                      ← de sleutels van Mozilla (niet in Git; voorbeeld: .env.voorbeeld)
 web-ext-config.mjs        ← instellingen van web-ext (o.a. het vaste testprofiel)
 .testprofiel/             ← het Firefox-profiel van `npm start` (niet in Git)

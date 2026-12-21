@@ -9,7 +9,8 @@
     "test": "node --test \"tests/**/*.test.js\"",
     "controle": "web-ext lint",
     "pakket": "web-ext build --overwrite-dest",
-    "onderteken": "node hulpmiddelen/onderteken.mjs"
+    "onderteken": "node hulpmiddelen/onderteken.mjs",
+    "iconen": "node hulpmiddelen/maak-iconen.mjs"
   },
   "devDependencies": {
     "web-ext": "^10.8.0"

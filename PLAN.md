@@ -160,14 +160,30 @@ Keuzes in deze fase:
 - Het ondertekende bestand komt niet in Git, maar in de release van fase 7.
 - Sean stuurt de extensie zelf in; Claude ziet de sleutels niet.
 
-## Fase 7 — Installatiescripts en GitHub-release ⬜
+## Fase 7 — Installatiescripts en GitHub-release 🔨
 
-- Scripts voor Windows, macOS en Linux die:
-  - een apart Firefox-profiel "Karaoke" maken
-  - een snelkoppeling met icoon neerzetten
-  - uBlock Origin installeren via `policies.json`
-  - de eigen extensie installeren
-- Een GitHub-release met het ondertekende bestand en de scripts
+- ✅ **Stap 1 — Iconen** voor de snelkoppeling (`npm.cmd run iconen`):
+  `.ico` (Windows), `.icns` (macOS) en `.png` (Linux) in `installatie/iconen/`
+- ⬜ **Stap 2 — Windows-script** `installeer-windows.cmd`: profiel "Karaoke",
+  instellingen, de extensie, uBlock Origin, snelkoppeling; plus een script om
+  alles weer weg te halen
+- ⬜ **Stap 3 — Scripts voor macOS en Linux** (testen op een computer die Sean
+  regelt)
+- ⬜ **Stap 4 — Automatische updates**: versie 1.0.1 met een updateadres op
+  GitHub; Sean ondertekent
+- ⬜ **Stap 5 — GitHub-release** met één zip: de scripts en de extensie
+
+Afgesproken keuzes (Sean, 21 december 2026):
+
+- **Alleen in het profiel "Karaoke", niet via `policies.json`.** Een
+  `policies.json` geldt voor de hele Firefox op die computer (ook het gewone
+  profiel) en vraagt beheerdersrechten. Daarom komen de extensie en uBlock
+  Origin alleen in het profiel "Karaoke".
+- **Automatische updates: ja.**
+- Sean heeft een Mac of Linux-computer om op te testen.
+- Het Windows-script start via een `.cmd`-bestand met
+  `-ExecutionPolicy Bypass`, alleen voor dat ene script; de instelling van de
+  computer verandert niet.
 
 ## Fase 8 — Proefavond ⬜
 

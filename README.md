@@ -210,6 +210,7 @@ te drukken.
 | `npm test` | Draait de automatische tests (bijvoorbeeld: klopt de eerlijke beurtverdeling?) |
 | `npm run controle` | Controleert de extensie op fouten |
 | `npm run pakket` | Maakt een zip van de extensie in de map `pakketten/` |
+| `npm run release` | Zet een release klaar: de zip met installatiescripts en `updates.json` |
 
 ## Ondertekenen bij Mozilla
 
@@ -268,6 +269,29 @@ Elke inzending heeft een nieuw versienummer nodig. Dat nummer staat in
 De extensie blijft nu staan, ook na een herstart. Een nieuwere versie
 installeer je er op dezelfde manier overheen; de wachtrij en de instellingen
 blijven dan bewaard.
+
+### Automatische updates (vanaf versie 1.0.1)
+
+Vanaf versie 1.0.1 kijkt Firefox zelf ongeveer één keer per dag of er een
+nieuwe versie is, en installeert die dan. Firefox kijkt daarvoor in het
+bestand `updates.json` op GitHub; dat bestand wijst naar het ondertekende
+bestand in de nieuwste release.
+
+Wil je meteen kijken? Ga naar `about:addons`, klik op het tandwiel en kies
+**Controleren op updates**.
+
+Versie 1.0.0 weet nog niets van updates. Die vervang je één keer met de hand
+door 1.0.1: in het karaokeprofiel door het installatiescript opnieuw te
+draaien, in een gewone Firefox door het `.xpi`-bestand erin te slepen.
+
+Een nieuwe versie uitbrengen gaat zo:
+
+1. Het versienummer gaat omhoog (in `extensie/manifest.json` en `package.json`).
+2. Jij ondertekent: `npm.cmd run onderteken`.
+3. `npm.cmd run release` zet de release klaar in `pakketten/release-<versie>/`
+   en werkt `updates.json` bij.
+4. De release gaat op GitHub, en pas daarna `updates.json`. Andersom zou
+   Firefox een bestand proberen te halen dat er nog niet is.
 
 ## Als YouTube iets verandert
 

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Sean's Karaoke Show",
   "short_name": "Karaoke Show",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Maakt van je laptop een karaoke-regiepaneel en van een tweede scherm een karaokescherm.",
   "icons": {
     "48": "iconen/icoon.svg",
@@ -12,6 +12,7 @@
     "gecko": {
       "id": "seans-karaoke-show@karafox",
       "strict_min_version": "142.0",
+      "update_url": "https://raw.githubusercontent.com/uulgh/seans-karaoke-show/main/updates.json",
       "data_collection_permissions": {
         "required": [
           "none"

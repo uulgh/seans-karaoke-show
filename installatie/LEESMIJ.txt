@@ -1,0 +1,49 @@
+SEAN'S KARAOKE SHOW - INSTALLEREN
+=================================
+
+Je hebt Firefox nodig (versie 142 of nieuwer). Het installatiescript maakt
+een eigen Firefox-profiel voor de karaokeshow, met daarin de extensie, de
+reclameblokker uBlock Origin en de juiste instellingen. Je gewone Firefox
+verandert niet.
+
+
+WINDOWS
+-------
+1. Pak deze zip helemaal uit (rechtermuisknop, "Alles uitpakken").
+2. Dubbelklik op installeer-windows.cmd.
+   Zie je "Windows heeft uw pc beschermd"? Klik op "Meer informatie" en dan
+   op "Toch uitvoeren".
+3. Start daarna "Sean's Karaoke Show" vanaf het bureaublad.
+
+Weghalen: dubbelklik op verwijder-windows.cmd.
+
+
+MAC
+---
+1. Pak deze zip uit (Safari doet dat meestal vanzelf).
+2. Dubbelklik op installeer-macos.command.
+   Zegt de Mac dat het bestand niet kan worden geopend? Ga naar
+   Systeeminstellingen, Privacy en beveiliging, scrol naar beneden en klik bij
+   de melding op "Open toch". Dubbelklik daarna opnieuw.
+3. Start daarna "Sean's Karaoke Show" vanaf het bureaublad, of sleep de app
+   naar het Dock.
+
+Weghalen: dubbelklik op verwijder-macos.command.
+
+
+LINUX
+-----
+1. Pak deze zip uit.
+2. Open een terminal in de uitgepakte map en typ:
+      bash installeer-linux.sh
+3. Start daarna "Sean's Karaoke Show" vanuit het menu met programma's.
+
+Weghalen: bash verwijder-linux.sh
+
+
+DE EERSTE KEER
+--------------
+YouTube vraagt in het nieuwe profiel om je cookiekeuze. Maak die keuze een
+keer. Daarna speelt alles vanzelf.
+
+Nieuwe versies van de extensie installeert Firefox zelf.

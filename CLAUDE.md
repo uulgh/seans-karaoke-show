@@ -91,6 +91,27 @@ ontwerp/                  ← ontwerpafbeeldingen van Sean (optie A, Neonbar)
 - Het versienummer staat op twee plekken en moet gelijk zijn:
   `extensie/manifest.json` en `package.json`. Mozilla wil voor elke inzending
   een nieuw nummer.
+- **Automatische updates:** `update_url` in het manifest wijst naar
+  `https://raw.githubusercontent.com/uulgh/seans-karaoke-show/main/updates.json`.
+  `updates.json` noemt per versie de `update_link` (het `.xpi`-bestand in de
+  GitHub-release) en de `update_hash` (sha256). Daarom: `web-ext lint` altijd
+  met `--self-hosted` (zonder geeft `MANIFEST_UPDATE_URL` een fout).
+
+## Een nieuwe versie uitbrengen
+
+Altijd in deze volgorde:
+
+1. Versienummer omhoog in `extensie/manifest.json` én `package.json`.
+2. `npm test` en `npm run controle`; commit en push.
+3. **Sean** ondertekent met `npm.cmd run onderteken` (Claude doet dit niet).
+4. `npm run release` → `pakketten/release-<versie>/` met
+   `seans-karaoke-show-<versie>.xpi` en `.zip`, en een bijgewerkt `updates.json`.
+5. **Vraag Sean om akkoord** (een release is openbaar), dan:
+   `gh release create v<versie> pakketten/release-<versie>/* --title "..." --notes "..."`.
+6. Pas als de release bestaat: `updates.json` committen en pushen. Andersom
+   haalt Firefox een bestand op dat er nog niet is.
+7. Controleer met `gh api repos/uulgh/seans-karaoke-show/releases/tags/v<versie>`
+   dat de `digest` van het `.xpi`-bestand gelijk is aan de `update_hash`.
 - **Manifest V3**, vaste Gecko-ID `seans-karaoke-show@karafox`. Die ID mag
   nooit meer veranderen, anders is bewaarde data weg.
 - Firefox gebruikt bij MV3 `background.scripts` (geen service worker). Het

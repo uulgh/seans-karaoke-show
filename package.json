@@ -1,16 +1,17 @@
 {
   "name": "seans-karaoke-show",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Firefox-extensie die van je laptop een karaoke-regiepaneel maakt en van een tweede scherm een karaokescherm.",
   "type": "module",
   "scripts": {
     "start": "web-ext run",
     "test": "node --test \"tests/**/*.test.js\"",
-    "controle": "web-ext lint",
+    "controle": "web-ext lint --self-hosted",
     "pakket": "web-ext build --overwrite-dest",
     "onderteken": "node hulpmiddelen/onderteken.mjs",
-    "iconen": "node hulpmiddelen/maak-iconen.mjs"
+    "iconen": "node hulpmiddelen/maak-iconen.mjs",
+    "release": "node hulpmiddelen/maak-release.mjs"
   },
   "devDependencies": {
     "web-ext": "^10.8.0"

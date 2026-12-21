@@ -51,7 +51,7 @@ function draaiWebExt(argumenten) {
 console.log(`\nSean's Karaoke Show, versie ${manifest.version}`);
 console.log("Stap 1 van 2: de extensie controleren op fouten...\n");
 
-if (draaiWebExt(["lint"]).status !== 0) {
+if (draaiWebExt(["lint", "--self-hosted"]).status !== 0) {
   stop("De controle geeft fouten. Er is niets naar Mozilla gestuurd. Los de fouten eerst op.");
 }
 

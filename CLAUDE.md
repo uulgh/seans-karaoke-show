@@ -107,7 +107,8 @@ Altijd in deze volgorde:
 4. `npm run release` → `pakketten/release-<versie>/` met
    `seans-karaoke-show-<versie>.xpi` en `.zip`, en een bijgewerkt `updates.json`.
 5. **Vraag Sean om akkoord** (een release is openbaar), dan:
-   `gh release create v<versie> pakketten/release-<versie>/* --title "..." --notes "..."`.
+   `gh release create v<versie> pakketten/release-<versie>/seans-karaoke-show-<versie>.zip pakketten/release-<versie>/seans-karaoke-show-<versie>.xpi --target main --title "Sean's Karaoke Show <versie>" --notes-file <notities.md>`.
+   Alleen die twee bestanden; de notities zelf horen niet in de release.
 6. Pas als de release bestaat: `updates.json` committen en pushen. Andersom
    haalt Firefox een bestand op dat er nog niet is.
 7. Controleer met `gh api repos/uulgh/seans-karaoke-show/releases/tags/v<versie>`

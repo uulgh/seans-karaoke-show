@@ -189,13 +189,13 @@ Keuzes in deze fase:
     (`~/.mozilla/firefox`), Snap (`~/snap/firefox/common/.mozilla/firefox`) of
     Flatpak (`~/.var/app/org.mozilla.firefox/.mozilla/firefox`).
   - De scripts werken met de oude bash 3.2 van macOS.
-- 🔨 **Stap 4 — Automatische updates**: versie 1.0.1 met `update_url` naar
+- ✅ **Stap 4 — Automatische updates**: versie 1.0.1 met `update_url` naar
   `updates.json` op GitHub. `npm run release` zet de release klaar (zip met
   installatiescripts + extensie, en `updates.json` met link en hash).
-  Getest door Claude met versie 1.0.0 op een proefplek. Nog te doen: Sean
-  ondertekent 1.0.1.
-- ⬜ **Stap 5 — GitHub-release** v1.0.1 met de zip en het `.xpi`-bestand; daarna
-  `updates.json` op GitHub. Een echte automatische update is pas te zien bij
+  Getest door Claude met versie 1.0.0 op een proefplek. Versie 1.0.1 is door
+  Sean ondertekend (21 december 2026).
+- ✅ **Stap 5 — GitHub-release** v1.0.1 met de zip en het `.xpi`-bestand
+  (gepubliceerd 21 december 2026); daarna `updates.json` op GitHub. Een echte automatische update is pas te zien bij
   de eerstvolgende versie (1.0.2).
 
 Afgesproken keuzes (Sean, 21 december 2026):

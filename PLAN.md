@@ -27,10 +27,11 @@ voorbeeldgegevens zodat de vormgeving te beoordelen is.
 **Klaar als:** `npm start` een Firefox opent met de zijbalk in neonstijl, en
 `npm run controle` geen fouten geeft.
 
-> **Stand op 16 november 2026:** fase 1 tot en met 5 zijn gebouwd en samen
-> met Sean getest. Alle punten van de testlijst onderaan werkten. 
-> Fase 6 is ook klaar: versie 1.0.0 is door Mozilla ondertekend en staat
-> blijvend in Seans Firefox. De volgende stap is fase 7.
+> **Stand op 21 december 2026:** fase 1 tot en met 7 zijn klaar. De extensie
+> werkt en is getest, versie 1.0.2 staat als release op GitHub, de
+> installatiescripts werken op Windows en Linux, en Firefox werkt de extensie
+> zelf bij. Het Mac-script is niet op een echte Mac getest. Wat nog komt:
+> fase 8, de proefavond.
 
 ## Fase 2 — Wachtrij en knop ✅
 
@@ -160,7 +161,7 @@ Keuzes in deze fase:
 - Het ondertekende bestand komt niet in Git, maar in de release van fase 7.
 - Sean stuurt de extensie zelf in; Claude ziet de sleutels niet.
 
-## Fase 7 — Installatiescripts en GitHub-release 🔨
+## Fase 7 — Installatiescripts en GitHub-release ✅
 
 - ✅ **Stap 1 — Iconen** voor de snelkoppeling (`npm.cmd run iconen`):
   `.ico` (Windows), `.icns` (macOS) en `.png` (Linux) in `installatie/iconen/`
@@ -176,7 +177,8 @@ Keuzes in deze fase:
     aanzet (getest met Firefox 162).
   - Bij opnieuw installeren wordt een nieuwere extensie erin gezet en een
     oudere niet, zodat een automatische update niet wordt teruggedraaid.
-- 🔨 **Stap 3 — Scripts voor macOS en Linux** (Linux ✅, Mac nog testen): `installeer-macos.command`,
+- ✅ **Stap 3 — Scripts voor macOS en Linux** (Linux getest; Mac niet getest,
+  want er is geen Mac. Sean koos ervoor dat zo te laten, 21 december 2026.): `installeer-macos.command`,
   `installeer-linux.sh` en de bijbehorende verwijderscripts. Het eigenlijke
   werk doen `unix/installeer.sh` en `unix/verwijder.sh`, met gedeelde stukjes
   in `unix/gedeeld.sh`. Door Claude nagebootst in Git Bash op Windows.
@@ -209,7 +211,9 @@ Verbeteringen voor versie 1.0.2 (gevonden bij het testen op Linux):
 - ✅ Het Linux-script wacht aan het eind op Enter, zodat het venster niet
   dichtgaat voordat je een foutmelding kunt lezen.
 - ✅ Release v1.0.2 gepubliceerd (21 december 2026).
-- ⬜ Testen of Firefox de automatische update van 1.0.1 naar 1.0.2 zelf doet.
+- ✅ De automatische update werkt: Firefox op Linux Mint ging met
+  "Controleren op updates" vanzelf van 1.0.1 naar 1.0.2 (getest door Sean,
+  21 december 2026).
 
 Afgesproken keuzes (Sean, 21 december 2026):
 

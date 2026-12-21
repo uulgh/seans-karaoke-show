@@ -10,10 +10,12 @@ van een tweede scherm (tv, beamer of monitor) een **karaokescherm**.
   video schermvullend.
 - Je laptop blijft stil; het geluid komt alleen van het karaokescherm.
 
-> **Stand van zaken:** fase 1 tot en met 6 van de 8 zijn klaar. De extensie
-> werkt, is getest en versie 1.0.0 is door Mozilla ondertekend, zodat hij
-> blijvend te installeren is. Wat nog komt: de installatiescripts met een
-> GitHub-release, en de proefavond. Zie [PLAN.md](PLAN.md).
+> **Stand van zaken:** fase 1 tot en met 7 van de 8 zijn klaar. De extensie
+> werkt en is getest, en is te installeren met één script op Windows, macOS en
+> Linux (het Mac-script is nog niet op een echte Mac getest). Firefox werkt de
+> extensie zelf bij. Download de nieuwste versie op de
+> [releasepagina](https://github.com/uulgh/seans-karaoke-show/releases/latest).
+> Wat nog komt: de proefavond. Zie [PLAN.md](PLAN.md).
 
 ## Wat je nodig hebt
 

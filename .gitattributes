@@ -1,0 +1,13 @@
+# Windows-scripts hebben Windows-regeleinden nodig, scripts voor macOS en
+# Linux juist niet. Zo blijven ze altijd goed, op welke computer ook.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf
+
+# Plaatjes en extensiebestanden nooit aanpassen.
+*.ico binary
+*.icns binary
+*.png binary
+*.ttf binary
+*.xpi binary

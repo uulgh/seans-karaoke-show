@@ -164,9 +164,18 @@ Keuzes in deze fase:
 
 - ✅ **Stap 1 — Iconen** voor de snelkoppeling (`npm.cmd run iconen`):
   `.ico` (Windows), `.icns` (macOS) en `.png` (Linux) in `installatie/iconen/`
-- ⬜ **Stap 2 — Windows-script** `installeer-windows.cmd`: profiel "Karaoke",
-  instellingen, de extensie, uBlock Origin, snelkoppeling; plus een script om
-  alles weer weg te halen
+- 🔨 **Stap 2 — Windows-script** `installeer-windows.cmd`: profiel "Karaoke",
+  instellingen, de extensie, uBlock Origin, snelkoppeling; plus
+  `verwijder-windows.cmd` om alles weer weg te halen. Getest door Claude op
+  een proefplek; de echte installatie door Sean moet nog.
+  - Het profiel staat in `%APPDATA%\Mozilla\Firefox\Profiles\seans-karaoke-show`
+    en wordt gestart met `firefox.exe -profile "<map>"`. Het staat niet in de
+    profielenlijst van Firefox (`about:profiles`).
+  - De extensies komen als `<id>.xpi` in de map `extensions` van het profiel;
+    `extensions.autoDisableScopes = 0` in `user.js` zorgt dat Firefox ze meteen
+    aanzet (getest met Firefox 162).
+  - Bij opnieuw installeren wordt een nieuwere extensie erin gezet en een
+    oudere niet, zodat een automatische update niet wordt teruggedraaid.
 - ⬜ **Stap 3 — Scripts voor macOS en Linux** (testen op een computer die Sean
   regelt)
 - ⬜ **Stap 4 — Automatische updates**: versie 1.0.1 met een updateadres op

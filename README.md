@@ -22,6 +22,39 @@ van een tweede scherm (tv, beamer of monitor) een **karaokescherm**.
 - Windows, macOS of Linux
 - Een tweede scherm en een speaker
 
+## Installeren op Windows
+
+Het installatiescript zet alles in één keer klaar:
+
+- een eigen Firefox-profiel voor de karaokeshow, los van je gewone Firefox;
+- daarin de extensie, de reclameblokker uBlock Origin en de juiste
+  instellingen (automatisch afspelen met geluid, YouTube als startpagina);
+- een snelkoppeling **Sean's Karaoke Show** op het bureaublad en in het
+  Startmenu.
+
+Je gewone Firefox verandert niet. Je kunt hem gewoon tegelijk gebruiken.
+
+1. Zorg dat Firefox op de computer staat (versie 142 of nieuwer).
+2. Dubbelklik in de map `installatie` op **installeer-windows.cmd**.
+   - Krijg je een blauw venster "Windows heeft uw pc beschermd"? Klik op
+     **Meer informatie** en dan op **Toch uitvoeren**. Dat komt doordat het
+     script niet bij Microsoft is ondertekend.
+3. Er opent een zwart venster dat laat zien wat er gebeurt. Aan het eind staat
+   **Klaar!** en kun je de karaokeshow meteen starten.
+4. De eerste keer vraagt YouTube in het nieuwe profiel om je cookiekeuze.
+   Maak die keuze een keer.
+
+Het script mag je vaker draaien: het werkt dan alles bij. Een nieuwere versie
+van de extensie in de map zet het erin; een oudere laat het staan.
+
+**Weghalen** doe je met **verwijder-windows.cmd**. De snelkoppelingen gaan
+weg. Het script vraagt of het profiel (met de wachtrij en de instellingen)
+ook weg moet; standaard blijft het bewaard.
+
+Het script gebruikt PowerShell met `-ExecutionPolicy Bypass`. Dat is een
+uitzondering voor alleen dit ene script; de instelling van je computer
+verandert er niet door.
+
 ## Zo werkt een avond
 
 1. **Spelerscherm openen.** Klik rechtsboven in de zijbalk op "Spelerscherm
@@ -84,9 +117,10 @@ toestaan**.
 
 De extensie blokkeert zelf geen reclame. Speelt YouTube vóór een nummer
 reclame, dan is die op het tweede scherm te zien en meldt de zijbalk "YouTube
-toont eerst reclame". Het nummer begint daarna vanzelf. Met een
-reclameblokker zoals uBlock Origin gebeurt dit niet; die kun je in de
-test-Firefox zelf installeren en hij komt later in het installatiescript.
+toont eerst reclame". Het nummer begint daarna vanzelf. Het installatiescript
+zet daarom de reclameblokker uBlock Origin in het karaokeprofiel; hij komt van
+de officiële add-on-site van Mozilla. YouTube probeert reclameblokkers soms
+tegen te houden; meestal wordt uBlock daar snel op aangepast.
 
 ## Testen
 
@@ -214,6 +248,7 @@ YouTube's pagina's weet in één bestand:
 | `extensie/gedeeld/` | De huisstijl en de regels van de wachtrij |
 | `extensie/youtube/` | Alles wat met YouTube te maken heeft |
 | `extensie/lettertypes/` | De lettertypes en hun licenties |
+| `installatie/` | De installatiescripts en de iconen voor de snelkoppeling |
 | `tests/` | Automatische tests |
 | `ontwerp/` | De ontwerpafbeeldingen |
 
@@ -235,4 +270,5 @@ De extensie verzamelt niets en stuurt niets door. De wachtrij, de
 instellingen en je logo blijven op je eigen computer staan. Het enige contact
 met internet is met YouTube zelf: de extensie vraagt bij YouTube de titel op
 van een video die je toevoegt, en speelt de video's en de achtergrondmuziek
-af op YouTube's eigen pagina.
+af op YouTube's eigen pagina. Het installatiescript downloadt alleen uBlock
+Origin, van addons.mozilla.org.

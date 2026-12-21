@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Sean's Karaoke Show",
   "short_name": "Karaoke Show",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Maakt van je laptop een karaoke-regiepaneel en van een tweede scherm een karaokescherm.",
   "icons": {
     "48": "iconen/icoon.svg",

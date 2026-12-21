@@ -105,9 +105,11 @@ Altijd in deze volgorde:
 2. `npm test` en `npm run controle`; commit en push.
 3. **Sean** ondertekent met `npm.cmd run onderteken` (Claude doet dit niet).
 4. `npm run release` → `pakketten/release-<versie>/` met
-   `seans-karaoke-show-<versie>.xpi` en `.zip`, en een bijgewerkt `updates.json`.
+   `seans-karaoke-show-<versie>.xpi` en `seans-karaoke-show-<versie>-installatie.zip`,
+   en een bijgewerkt `updates.json`. De zip heet bewust anders dan de broncode-zip
+   die GitHub zelf bij elke release zet.
 5. **Vraag Sean om akkoord** (een release is openbaar), dan:
-   `gh release create v<versie> pakketten/release-<versie>/seans-karaoke-show-<versie>.zip pakketten/release-<versie>/seans-karaoke-show-<versie>.xpi --target main --title "Sean's Karaoke Show <versie>" --notes-file <notities.md>`.
+   `gh release create v<versie> pakketten/release-<versie>/seans-karaoke-show-<versie>-installatie.zip pakketten/release-<versie>/seans-karaoke-show-<versie>.xpi --target main --title "Sean's Karaoke Show <versie>" --notes-file <notities.md>`.
    Alleen die twee bestanden; de notities zelf horen niet in de release.
 6. Pas als de release bestaat: `updates.json` committen en pushen. Andersom
    haalt Firefox een bestand op dat er nog niet is.

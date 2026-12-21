@@ -1,6 +1,6 @@
 // Zet een release klaar voor GitHub:
 //   pakketten/release-<versie>/seans-karaoke-show-<versie>.xpi   (het ondertekende bestand)
-//   pakketten/release-<versie>/seans-karaoke-show-<versie>.zip   (de installatiescripts + de extensie)
+//   pakketten/release-<versie>/seans-karaoke-show-<versie>-installatie.zip   (de installatiescripts + de extensie)
 //   updates.json                                                  (bijgewerkt met deze versie)
 //
 // Gebruik:  npm.cmd run release
@@ -100,7 +100,9 @@ console.log(`  ${xpiNaam}`);
 // --- 3. De zip met de installatiescripts -------------------------------------------
 
 const installatie = join(project, "installatie");
-const map = `seans-karaoke-show-${versie}`;
+// Een eigen naam, zodat hij niet lijkt op de broncode-zip die GitHub zelf maakt
+// (die heet seans-karaoke-show-<versie>.zip en pakt uit naar een map met die naam).
+const map = `seans-karaoke-show-${versie}-installatie`;
 
 function alleBestanden(basis) {
   return readdirSync(basis).flatMap((naam) => {
@@ -126,7 +128,7 @@ const regels = alleBestanden(installatie).map((pad) => {
 regels.push({ naam: `${map}/seans-karaoke-show.xpi`, inhoud: xpiInhoud, uitvoerbaar: false });
 regels.sort((a, b) => a.naam.localeCompare(b.naam));
 
-const zipNaam = `seans-karaoke-show-${versie}.zip`;
+const zipNaam = `${map}.zip`;
 writeFileSync(join(uitmap, zipNaam), maakZip(regels));
 console.log(`  ${zipNaam} (${regels.length} bestanden)`);
 

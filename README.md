@@ -24,6 +24,18 @@ van een tweede scherm (tv, beamer of monitor) een **karaokescherm**.
 
 ## Installeren op Windows
 
+### Eerst: de installatiezip downloaden
+
+Ga naar de [nieuwste release](https://github.com/uulgh/seans-karaoke-show/releases/latest)
+en download onder **Assets** het bestand dat eindigt op **-installatie.zip**.
+Pak het uit. De bestanden met "Source code" heb je niet nodig; dat is de
+broncode, en daar zit het ondertekende extensiebestand niet in.
+
+(Werk je in de projectmap zelf, met een ondertekend bestand in `pakketten/`,
+dan kun je de scripts ook in de map `installatie` starten.)
+
+### Wat het script doet
+
 Het installatiescript zet alles in één keer klaar:
 
 - een eigen Firefox-profiel voor de karaokeshow, los van je gewone Firefox;
@@ -35,7 +47,7 @@ Het installatiescript zet alles in één keer klaar:
 Je gewone Firefox verandert niet. Je kunt hem gewoon tegelijk gebruiken.
 
 1. Zorg dat Firefox op de computer staat (versie 142 of nieuwer).
-2. Dubbelklik in de map `installatie` op **installeer-windows.cmd**.
+2. Dubbelklik in de uitgepakte installatiezip op **installeer-windows.cmd**.
    - Krijg je een blauw venster "Windows heeft uw pc beschermd"? Klik op
      **Meer informatie** en dan op **Toch uitvoeren**. Dat komt doordat het
      script niet bij Microsoft is ondertekend.
@@ -62,7 +74,7 @@ Het script doet hetzelfde als op Windows. De snelkoppeling is een kleine app
 Sleep hem naar het Dock, dan heb je hem altijd bij de hand.
 
 1. Zorg dat Firefox in de map Apps staat (versie 142 of nieuwer).
-2. Dubbelklik in de map `installatie` op **installeer-macos.command**.
+2. Dubbelklik in de uitgepakte installatiezip op **installeer-macos.command**.
 3. Zegt de Mac dat het bestand niet kan worden geopend omdat het van een
    onbekende ontwikkelaar komt? Dat komt doordat het script niet bij Apple is
    ondertekend. Open dan **Systeeminstellingen → Privacy en beveiliging**,
@@ -83,7 +95,9 @@ Het script werkt met Firefox als gewoon pakket, als Snap (zoals op Ubuntu) en
 als Flatpak. De snelkoppeling komt in het menu met programma's en op het
 bureaublad.
 
-1. Open een terminal in de map `installatie`.
+1. Open een terminal in de uitgepakte installatiezip. In Linux Mint: klik in de
+   map met de rechtermuisknop op een lege plek en kies **Openen in
+   terminalvenster**.
 2. Typ:
 
    ```bash
@@ -289,6 +303,7 @@ Een nieuwe versie uitbrengen gaat zo:
 1. Het versienummer gaat omhoog (in `extensie/manifest.json` en `package.json`).
 2. Jij ondertekent: `npm.cmd run onderteken`.
 3. `npm.cmd run release` zet de release klaar in `pakketten/release-<versie>/`
+   (`seans-karaoke-show-<versie>-installatie.zip` en het `.xpi`-bestand)
    en werkt `updates.json` bij.
 4. De release gaat op GitHub, en pas daarna `updates.json`. Andersom zou
    Firefox een bestand proberen te halen dat er nog niet is.

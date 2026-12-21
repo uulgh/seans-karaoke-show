@@ -201,12 +201,12 @@ Keuzes in deze fase:
 
 Verbeteringen voor versie 1.0.2 (gevonden bij het testen op Linux):
 
-- ⬜ De installatiezip een eigen naam geven (`seans-karaoke-show-<versie>-installatie.zip`).
+- ✅ De installatiezip een eigen naam geven (`seans-karaoke-show-<versie>-installatie.zip`).
   Nu heet hij hetzelfde als de broncode-zip die GitHub zelf maakt, en dan pak
   je makkelijk de verkeerde.
-- ⬜ Start je het script vanuit de broncode (de map `installatie`), dan zegt het
+- ✅ Start je het script vanuit de broncode (de map `installatie`), dan zegt het
   welk bestand je onder Assets moet downloaden.
-- ⬜ Het Linux-script wacht aan het eind op Enter, zodat het venster niet
+- ✅ Het Linux-script wacht aan het eind op Enter, zodat het venster niet
   dichtgaat voordat je een foutmelding kunt lezen.
 - ⬜ Met versie 1.0.2 testen of Firefox de automatische update van 1.0.1 naar
   1.0.2 zelf doet.

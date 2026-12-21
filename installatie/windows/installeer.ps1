@@ -169,6 +169,13 @@ if ($hoofdversie -gt 0 -and $hoofdversie -lt $MINIMALE_FIREFOX) {
 Stap "De extensie zoeken"
 $xpi = Zoek-Extensie
 if (-not $xpi) {
+  # Staat er naast de map installatie ook een map extensie? Dan is dit de
+  # broncode van het project en niet de installatiezip.
+  if (Test-Path (Join-Path (Split-Path -Parent $installatiemap) "extensie\manifest.json")) {
+    Fout ("Dit is de broncode van het project, niet de installatiezip.`n" +
+      "Ga naar https://github.com/uulgh/seans-karaoke-show/releases/latest en download onder Assets`n" +
+      "het bestand dat eindigt op -installatie.zip. Pak dat uit en start daarin installeer-windows.cmd.")
+  }
   Fout "Het bestand seans-karaoke-show.xpi staat niet naast dit script. Pak de hele download van GitHub uit en probeer het opnieuw."
 }
 $nieuw = Lees-Extensie $xpi

@@ -53,6 +53,13 @@ if [ ! -f "$xpi" ]; then
   xpi="$(ls -t "$(dirname "$INSTALLATIEMAP")/pakketten/"*.xpi 2>/dev/null | head -n 1 || true)"
 fi
 if [ -z "$xpi" ] || [ ! -f "$xpi" ]; then
+  # Staat er naast de map installatie ook een map extensie? Dan is dit de
+  # broncode van het project en niet de installatiezip.
+  if [ -f "$(dirname "$INSTALLATIEMAP")/extensie/manifest.json" ]; then
+    fout "Dit is de broncode van het project, niet de installatiezip.
+Ga naar https://github.com/uulgh/seans-karaoke-show/releases/latest en download onder Assets
+het bestand dat eindigt op -installatie.zip. Pak dat uit en start daarin het installatiescript."
+  fi
   fout "Het bestand seans-karaoke-show.xpi staat niet naast dit script. Pak de hele download van GitHub uit en probeer het opnieuw."
 fi
 lees_extensie "$xpi" "$EXTENSIE_ID"

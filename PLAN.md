@@ -164,10 +164,11 @@ Keuzes in deze fase:
 
 - ✅ **Stap 1 — Iconen** voor de snelkoppeling (`npm.cmd run iconen`):
   `.ico` (Windows), `.icns` (macOS) en `.png` (Linux) in `installatie/iconen/`
-- 🔨 **Stap 2 — Windows-script** `installeer-windows.cmd`: profiel "Karaoke",
+- ✅ **Stap 2 — Windows-script** `installeer-windows.cmd`: profiel "Karaoke",
   instellingen, de extensie, uBlock Origin, snelkoppeling; plus
   `verwijder-windows.cmd` om alles weer weg te halen. Getest door Claude op
-  een proefplek; de echte installatie door Sean moet nog.
+  een proefplek en door Sean op zijn laptop (21 december 2026), ook met de
+  gewone Firefox tegelijk open.
   - Het profiel staat in `%APPDATA%\Mozilla\Firefox\Profiles\seans-karaoke-show`
     en wordt gestart met `firefox.exe -profile "<map>"`. Het staat niet in de
     profielenlijst van Firefox (`about:profiles`).

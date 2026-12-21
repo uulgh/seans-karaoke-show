@@ -218,7 +218,8 @@ Afgesproken keuzes (Sean, 21 december 2026):
   profiel) en vraagt beheerdersrechten. Daarom komen de extensie en uBlock
   Origin alleen in het profiel "Karaoke".
 - **Automatische updates: ja.**
-- Sean heeft een Mac of Linux-computer om op te testen.
+- Sean test op zijn Windows-laptop en op een Linux-computer (Linux Mint 22.2).
+  Een Mac heeft hij niet; het Mac-script is daarom nog niet op een echte Mac getest.
 - Het Windows-script start via een `.cmd`-bestand met
   `-ExecutionPolicy Bypass`, alleen voor dat ene script; de instelling van de
   computer verandert niet.

@@ -49,6 +49,37 @@ function draaiWebExt(argumenten) {
 }
 
 console.log(`\nSean's Karaoke Show, versie ${manifest.version}`);
+
+// Mozilla weigert een inzending als de klok van de computer niet gelijk loopt
+// (de melding is dan "JWT iat (issued at time) is invalid"). Daarom eerst de
+// klok vergelijken met die van Mozilla.
+try {
+  const voor = Date.now();
+  const antwoord = await fetch("https://addons.mozilla.org/api/v5/", {
+    method: "HEAD",
+    signal: AbortSignal.timeout(8000),
+  });
+  const na = Date.now();
+  const tijdMozilla = Date.parse(antwoord.headers.get("date") ?? "");
+  if (Number.isFinite(tijdMozilla)) {
+    // Mozilla geeft hele seconden; we vergelijken met het midden van de vraag.
+    const verschil = Math.round(((voor + na) / 2 - tijdMozilla) / 1000);
+    if (Math.abs(verschil) > 5) {
+      stop(
+        `De klok van deze computer loopt ${Math.abs(verschil)} seconden ${verschil > 0 ? "voor" : "achter"}.\n` +
+          "Mozilla weigert de inzending dan. Er is niets naar Mozilla gestuurd.\n\n" +
+          "Zet de klok gelijk:\n" +
+          "  Windows: Instellingen > Tijd en taal > Datum en tijd > zet 'Tijd automatisch instellen' aan\n" +
+          "           en klik op 'Nu synchroniseren'.\n" +
+          "  Mac:     Systeeminstellingen > Algemeen > Datum en tijd > 'Stel tijd en datum automatisch in'.\n" +
+          "Probeer het daarna opnieuw.",
+      );
+    }
+  }
+} catch {
+  // Geen antwoord van Mozilla: dan merken we het bij het insturen vanzelf.
+}
+
 console.log("Stap 1 van 2: de extensie controleren op fouten...\n");
 
 if (draaiWebExt(["lint", "--self-hosted"]).status !== 0) {
@@ -68,6 +99,8 @@ if (uitkomst.status !== 0) {
       "Veelvoorkomende oorzaken:\n" +
       `  - Versie ${manifest.version} is al eens ingestuurd. Elke inzending heeft een nieuw versienummer nodig.\n` +
       "  - Een sleutel in .env klopt niet (let op spaties en ontbrekende tekens).\n" +
+      '  - "JWT iat ... is invalid": de klok van deze computer loopt niet gelijk. Zet hem gelijk\n' +
+      "    (Windows: Instellingen > Tijd en taal > Datum en tijd > Nu synchroniseren).\n" +
       "  - Mozilla is nog bezig. Kijk dan later op addons.mozilla.org bij je extensies;\n" +
       "    daar kun je het ondertekende bestand ook downloaden.",
   );

@@ -28,6 +28,11 @@ const PROBLEMEN = {
     "YouTube vraagt nog om je cookiekeuze.",
     "Open YouTube in een gewoon tabblad, maak je keuze in het venster van YouTube en probeer het daarna opnieuw.",
   ],
+  verborgen: [
+    "Het spelerscherm zit achter een ander venster.",
+    'Niemand kan het nu zien. Staat het op het verkeerde scherm? Klik op "Opnieuw plaatsen" en sleep het naar het ' +
+      "tweede scherm. Bij Start komt het vanzelf naar voren.",
+  ],
   reclame: [
     "YouTube toont eerst reclame.",
     "Het nummer begint daarna vanzelf. Met een reclameblokker zoals uBlock Origin gebeurt dit niet.",
@@ -99,7 +104,7 @@ function tekenSpelerscherm(speler) {
 
   element("hulp-plaatsen").hidden = !(speler.open && !speler.vastgezet);
 
-  const probleem = PROBLEMEN[speler.probleem];
+  const probleem = PROBLEMEN[speler.probleem || (speler.open && speler.verborgen ? "verborgen" : "")];
   element("hulp-probleem").hidden = !probleem;
   if (probleem) {
     element("probleem-kop").textContent = probleem[0];

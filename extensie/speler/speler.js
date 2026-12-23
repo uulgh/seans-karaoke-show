@@ -52,6 +52,7 @@
   let gemeldAfgelopen = false;
   let gemeldProbleem = "";
   let gemeldMuziek = null;
+  let gemeldVerborgen = null;
   let laatsteVoortgang = 0;
   let laatstePositie = 0;
   let laatstePoging = 0; // wanneer we voor het laatst probeerden af te spelen
@@ -75,6 +76,16 @@
     if (gemeldProbleem === code) return;
     gemeldProbleem = code;
     meld("probleem", { code });
+  }
+
+  // Meldt of dit venster te zien is, of achter een ander venster zit. We wachten
+  // heel even: bij het wisselen van pagina is de oude pagina ook kort "verborgen".
+  function meldZichtbaarheid() {
+    setTimeout(() => {
+      if (document.hidden === gemeldVerborgen) return;
+      gemeldVerborgen = document.hidden;
+      meld("zichtbaarheid", { verborgen: gemeldVerborgen });
+    }, 300);
   }
 
   // --- De video ----------------------------------------------------------------------
@@ -379,6 +390,9 @@
     for (const soort of ["play", "playing", "volumechange", "loadedmetadata"]) {
       document.addEventListener(soort, tik, true);
     }
+
+    document.addEventListener("visibilitychange", meldZichtbaarheid);
+    meldZichtbaarheid();
 
     geladenOp = Date.now();
     setInterval(tik, 250);

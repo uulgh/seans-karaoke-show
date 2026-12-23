@@ -7,6 +7,7 @@
 // Wat er IN het venster te zien is (wachtscherm, aftellen, de video
 // schermvullend) regelt het script in de pagina: speler/speler.js.
 
+import { overlappen } from "../gedeeld/vensters.js";
 import {
   afgelopen,
   spelerGeopend,
@@ -65,6 +66,68 @@ function plekIsGoed(plek) {
   );
 }
 
+const wacht = (ms) => new Promise((klaar) => setTimeout(klaar, ms));
+
+// Wat voor venster wordt het spelervenster?
+//
+// Op Windows en macOS een "popup": een kaal venster zonder tabbladen.
+// Op Linux kan dat niet. Firefox maakt van een popup daar een dialoogvenster,
+// en veel Linux-bureaubladen (zoals Cinnamon van Linux Mint) laten
+// dialoogvensters niet op volledig scherm. Daar nemen we dus een gewoon
+// venster; op volledig scherm zijn de tabbladen toch niet te zien.
+async function vensterSoort() {
+  const { os } = await browser.runtime.getPlatformInfo();
+  return os === "win" || os === "mac" ? "popup" : "normal";
+}
+
+// Zet het venster op volledig scherm en controleert of dat echt is gelukt.
+// Op Linux beslist het bureaublad daarover, en dat duurt soms even.
+async function opVolledigScherm(vensterId) {
+  for (let poging = 0; poging < 3; poging++) {
+    await browser.windows.update(vensterId, { state: "fullscreen" });
+    for (let i = 0; i < 5; i++) {
+      if ((await browser.windows.get(vensterId)).state === "fullscreen") return true;
+      await wacht(200);
+    }
+  }
+  await zetMelding("Het spelerscherm ging niet op volledig scherm. Klik erin en druk op F11.", "fout");
+  return false;
+}
+
+// Verplaatst het venster en wacht tot het er ook echt staat. Anders gaat het
+// op volledig scherm op het verkeerde scherm.
+async function verplaatsVenster(vensterId, { left, top }) {
+  await browser.windows.update(vensterId, { left, top });
+  for (let i = 0; i < 10; i++) {
+    const venster = await browser.windows.get(vensterId);
+    if (Math.abs(venster.left - left) < 60 && Math.abs(venster.top - top) < 60) return;
+    await wacht(100);
+  }
+}
+
+// Zorgt dat het spelervenster te zien is. Ligt het over een ander venster van
+// Firefox heen (er is bijvoorbeeld maar één scherm), dan kan het erachter
+// zitten: de video speelt dan wel, maar niemand ziet hem. Dan halen we het
+// naar voren. Staat het op een eigen scherm, dan doen we niets, zodat je op de
+// laptop gewoon kunt doorwerken.
+async function maakZichtbaar(speler) {
+  try {
+    const vensters = await browser.windows.getAll();
+    const venster = vensters.find((kandidaat) => kandidaat.id === speler.vensterId);
+    if (!venster) return;
+    const kanBedektZijn = vensters.some(
+      (ander) => ander.id !== venster.id && ander.state !== "minimized" && overlappen(venster, ander),
+    );
+    if (!speler.verborgen && venster.state !== "minimized" && !kanBedektZijn) return;
+    if (venster.state === "minimized") {
+      await browser.windows.update(speler.vensterId, { state: speler.vastgezet ? "fullscreen" : "normal" });
+    }
+    await browser.windows.update(speler.vensterId, { focused: true });
+  } catch {
+    // Het venster bestaat niet meer; dat merkt stuurSpelerNaar vanzelf.
+  }
+}
+
 // Opent het spelervenster. Staat er een plek bewaard, dan gaat het venster
 // daar meteen naartoe en op volledig scherm. Anders opent het klein op de
 // laptop, zodat Sean het naar het tweede scherm kan slepen.
@@ -84,7 +147,7 @@ export async function openSpelerscherm() {
   const plek = plekIsGoed(bewaard[SLEUTEL_PLEK]) ? bewaard[SLEUTEL_PLEK] : null;
 
   const venster = await browser.windows.create({
-    type: "popup", // een venster zonder tabbladen en zonder adresbalk om in te typen
+    type: await vensterSoort(),
     url: wachtadres(toestand),
     ...(plek ?? { width: 1000, height: 620 }),
   });
@@ -96,9 +159,10 @@ export async function openSpelerscherm() {
   if (plek) {
     // Firefox kan een venster niet tegelijk een plek én volledig scherm geven.
     // Dus eerst op zijn plek zetten, en daarna pas op volledig scherm.
-    await browser.windows.update(venster.id, { left: plek.left, top: plek.top });
-    await browser.windows.update(venster.id, { state: "fullscreen" });
+    await verplaatsVenster(venster.id, plek);
+    if (!(await opVolledigScherm(venster.id))) await werkToestandBij((oud) => zetVastgezet(oud, false));
   }
+  await maakZichtbaar((await leesToestand()).speler);
 
   await dempLaptop();
 }
@@ -113,7 +177,7 @@ export async function zetVast() {
   if (venster.state !== "fullscreen") {
     const plek = { left: venster.left, top: venster.top, width: venster.width, height: venster.height };
     await browser.storage.local.set({ [SLEUTEL_PLEK]: plek });
-    await browser.windows.update(venster.id, { state: "fullscreen" });
+    if (!(await opVolledigScherm(venster.id))) return;
   }
   await werkToestandBij((oud) => zetVastgezet(oud, true));
 }
@@ -166,6 +230,7 @@ export async function starten() {
     return { gelukt: false };
   }
 
+  await maakZichtbaar(toestand.speler);
   await stuurSpelerNaar(speleradres(toestand.nuBezig.videoId));
   return { gelukt: true };
 }
@@ -206,6 +271,10 @@ export async function spelerMeldde(gebeurtenis, gegevens) {
   }
   const voor = await leesToestand();
   const na = await werkToestandBij((oud) => spelerMeldt(oud, gebeurtenis, gegevens));
+  // Er is op Start gedrukt, maar niemand kan het venster zien.
+  if (gebeurtenis === "zichtbaarheid" && na.speler.verborgen && na.speler.fase === "aftellen") {
+    await maakZichtbaar(na.speler);
+  }
   // Na afloop van het nummer: terug naar het wachtscherm. Zo krijgt YouTube
   // ook geen kans om zelf een volgende video te starten.
   if (gebeurtenis === "afgelopen" && voor.nuBezig && !na.nuBezig) await naarWachtscherm();

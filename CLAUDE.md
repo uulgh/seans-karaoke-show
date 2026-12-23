@@ -67,7 +67,8 @@ extensie/                 ← alles wat Firefox laadt (geen bouwstap)
     speler.js             ←   aftellen, afspelen, melden, achtergrondmuziek
     wachtscherm.js/.css   ←   het wachtscherm tekenen
   gedeeld/                ← voor alle schermen: huisstijl.css, lettertypes.css,
-                            wachtrij.js (de toestand en de regels), titel-ontleden.js
+                            wachtrij.js (de toestand en de regels), titel-ontleden.js,
+                            vensters.js (liggen twee vensters over elkaar?)
   lettertypes/            ← Monoton, Rubik, Inter + licenties/
   iconen/                 ← icoon van de extensie
   youtube/                ← ALLE kennis over YouTube
@@ -146,8 +147,14 @@ Altijd in deze volgorde:
   aangemeld bij `document_start`).
 - Firefox start niet met een relatief pad naar een profiel; daarom rekent
   `web-ext-config.mjs` het volledige pad uit.
-- **Het spelervenster** is een `popup`-venster met één tabblad dat altijd op
-  een YouTube-pagina staat. Het achtergrondscript stuurt het met
+- **Het spelervenster** is een venster met één tabblad dat altijd op een
+  YouTube-pagina staat. Op Windows en macOS is het een `popup`, **op Linux een
+  `normal` venster**: Firefox maakt van een popup daar een dialoogvenster, en
+  Muffin (Linux Mint) geeft alleen normale vensters `has_fullscreen_func`.
+  Controleer na `windows.update({ state: "fullscreen" })` altijd met
+  `windows.get` of het gelukt is; op Linux beslist het bureaublad.
+- Ligt het spelervenster over een ander Firefox-venster heen, dan komt het bij
+  Start naar voren (`maakZichtbaar`); op een eigen scherm gebeurt er niets. Het achtergrondscript stuurt het met
   `tabs.update` naar een adres met `#karaoke-speler-<rol>-<tijd>`; de rol is
   `nummer`, `muziek` of `rust`. `speler/speler.js` leest de rol één keer bij
   het laden en beslist dan aan de hand van de `toestand` wat er te zien is.

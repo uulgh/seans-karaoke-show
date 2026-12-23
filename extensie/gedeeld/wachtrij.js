@@ -10,8 +10,8 @@
 //     gezongen: [ nummer, ... ], // wat al geweest is (nodig voor de eerlijke beurt)
 //     instellingen: { aftellen, eerlijkeBeurt, achtergrondmuziek, muziekVolume,
 //                     muziekAdres, feestnaam },
-//     speler: { open, tabId, vensterId, vastgezet, fase, aftellenTot, probleem,
-//               muziekSpeelt },
+//     speler: { open, tabId, vensterId, vastgezet, verborgen, fase, aftellenTot,
+//               probleem, muziekSpeelt },
 //     muziekHervat: { videoId, tijd } of null,  // waar de achtergrondmuziek was gebleven
 //   }
 //
@@ -48,6 +48,7 @@ const LEGE_SPELER = Object.freeze({
   tabId: null,
   vensterId: null,
   vastgezet: false, // staat het venster op zijn plek, op volledig scherm?
+  verborgen: false, // zit het venster achter een ander venster (of is het geminimaliseerd)?
   fase: "wacht",
   aftellenTot: 0, // tijdstip (in milliseconden) waarop de video mag starten
   probleem: "", // "", "autoplay", "cookies", "start" of "reclame"
@@ -153,6 +154,7 @@ export function herstel(opgeslagen) {
       speler.tabId = bron.tabId;
       speler.vensterId = bron.vensterId;
       speler.vastgezet = bron.vastgezet === true;
+      speler.verborgen = bron.verborgen === true;
       speler.muziekSpeelt = bron.muziekSpeelt === true;
       if (PROBLEMEN.includes(bron.probleem)) speler.probleem = bron.probleem;
     }
@@ -407,6 +409,8 @@ export function spelerMeldt(toestand, gebeurtenis, gegevens = {}) {
       return afgelopen(toestand);
     case "probleem":
       return PROBLEMEN.includes(gegevens.code) ? metSpeler(toestand, { probleem: gegevens.code }) : toestand;
+    case "zichtbaarheid":
+      return metSpeler(toestand, { verborgen: gegevens.verborgen === true });
     case "muziek":
       return metSpeler(toestand, { muziekSpeelt: gegevens.speelt === true });
     case "muziek-positie":

@@ -316,6 +316,16 @@ test("de speler meldt een probleem, de muziek en waar de muziek was gebleven", (
   assert.equal(spelerMeldt(legeToestand(), "begonnen").speler.fase, "wacht");
 });
 
+test("de speler meldt of het venster te zien is; na sluiten is dat vergeten", () => {
+  let toestand = metSpeler(legeToestand());
+  assert.equal(toestand.speler.verborgen, false);
+  toestand = spelerMeldt(toestand, "zichtbaarheid", { verborgen: true });
+  assert.equal(toestand.speler.verborgen, true);
+  assert.equal(herstel(JSON.parse(JSON.stringify(toestand))).speler.verborgen, true);
+  assert.equal(spelerGesloten(toestand).speler.verborgen, false);
+  assert.equal(spelerMeldt(toestand, "zichtbaarheid", { verborgen: false }).speler.verborgen, false);
+});
+
 test("een nieuwe avond kan niet midden in een nummer", () => {
   const bezig = start(metSpeler(vraagAan(legeToestand(), [["Lisa", "L1"]])));
   assert.equal(nieuweAvond(bezig), bezig);

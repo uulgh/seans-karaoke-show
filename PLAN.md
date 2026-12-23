@@ -230,6 +230,18 @@ Afgesproken keuzes (Sean, 21 december 2026):
 
 ## Fase 8 — Proefavond ⬜
 
+Gevonden door Sean op Linux Mint (23 december 2026), opgelost in versie 1.0.3:
+
+- 🔨 Het spelerscherm ging op Linux niet op volledig scherm. Oorzaak: een popup
+  is daar een dialoogvenster, en Linux Mint laat die niet op volledig scherm.
+  Op Linux is het spelerscherm nu een gewoon venster.
+- 🔨 "Hij doet niks tot ik in het scherm klik": de video speelde wel, maar achter
+  een ander venster. Bij Start komt het spelerscherm nu naar voren als het over
+  een ander venster ligt.
+- Getest door Claude op Windows, waarbij de extensie dacht dat hij op Linux
+  draaide. ⬜ Nog te testen op Linux Mint zelf, vóór het ondertekenen.
+
+
 - Generale repetitie met tv of beamer en de losse speaker
 - Checklist voor de avond zelf (kabels, geluid, autoplay, wachtrij leeg)
 - Gevonden problemen oplossen
